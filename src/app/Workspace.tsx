@@ -430,6 +430,7 @@ export default function Workspace({ seeds }: { seeds: Seed[] }) {
         {live && (
           <section className="panel trial">
             <h2>Review a paid query</h2>
+            <Link href="/v2/wallet-test">Try a two-account test on Arc →</Link>
             <p>
               Check a previously settled transaction or a signed score from the x402 buyer. No new
               authorization required.

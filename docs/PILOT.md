@@ -28,3 +28,11 @@ The server issues a base64 JSON header named `proofgraph-receipt` only on a succ
 A verified file shows what the pinned service signed. It does not prove service quality, delivery to a particular human, a new purchase on every presentation, or finality independently of the public RPC. The CLI checks the buyer's original request. The standalone verifier checks consistency with the signed record. Consumers must store used transaction hashes and nonces durably before granting entitlements. Never authorize access solely from a file.
 
 The current service uses per-instance free quotas and dedicated test keys. Production deployment needs a persistent ledger, key management, monitoring and an independent review.
+
+## Browser wallet test
+
+The optional /v2/wallet-test page checks an EIP-3009 transfer on Arc Testnet between two distinct test accounts controlled by one tester. Fund only the first address using the Circle testnet faucet. The second address is a public recipient address. Never enter private keys or recovery phrases.
+
+The review step reads a public agent 42 score and the payer's balance. The sender authorizes a single 0.01 test USDC transfer, then broadcasts transferWithAuthorization through the wallet and pays gas. The first signature is already an authorization. Rejecting the transaction cannot revoke it. No backend facilitator key is needed. The browser stores public receipt details for the tab and can recheck a downloaded file using the transaction hash. Use the explorer to investigate uncertain results instead of retrying.
+
+The nonce commits to a random salt, the score response digest and the test terms. This proves a payer commitment to bytes. Anyone could supply their own bytes. This flow cannot establish who served the score, an x402 purchase, a distinct customer, or trading volume. Use the separate paid pilot for server-issued receipts.
