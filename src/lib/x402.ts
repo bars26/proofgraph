@@ -18,12 +18,10 @@ import { ExactEvmScheme as ExactEvmServer } from "@x402/evm/exact/server";
 import { ExactEvmScheme as ExactEvmFacilitator } from "@x402/evm/exact/facilitator";
 import { toFacilitatorEvmSigner } from "@x402/evm";
 
-import { arcTestnet } from "./erc8004";
+import { arcTestnet, ARC_USDC, ARC_USDC_DECIMALS } from "./arc";
+export { ARC_USDC, ARC_USDC_DECIMALS } from "./arc";
 
 export const ARC_X402_NETWORK = `eip155:${arcTestnet.id}` as const; // "eip155:5042002"
-/** Arc USDC, ERC-20 (6-decimal) view. Native gas is the same asset, 18-decimal view. */
-export const ARC_USDC: Address = "0x3600000000000000000000000000000000000000";
-export const ARC_USDC_DECIMALS = 6;
 /**
  * EIP-712 domain of the Arc USDC contract, needed for the `exact` scheme's
  * `transferWithAuthorization` signature. Arc USDC is a Circle FiatTokenProxy;

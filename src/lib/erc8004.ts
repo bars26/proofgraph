@@ -6,7 +6,10 @@
  * *implementation* ABIs (IdentityRegistryUpgradeable / ReputationRegistryUpgradeable /
  * ValidationRegistryUpgradeable). See DECISIONS.md §1 for impl addresses.
  */
-import { createPublicClient, http, defineChain, type Address, type Abi } from "viem";
+import { createPublicClient, http, type Address, type Abi } from "viem";
+
+import { arcTestnet, ARCSCAN_API_URL } from "./arc";
+export { arcTestnet, ARC_TESTNET_RPC, ARC_TESTNET_CHAIN_ID, ARCSCAN_API_URL } from "./arc";
 
 import identityAbiJson from "./abis/identityRegistry.json" with { type: "json" };
 import reputationAbiJson from "./abis/reputationRegistry.json" with { type: "json" };
@@ -15,18 +18,6 @@ import validationAbiJson from "./abis/validationRegistry.json" with { type: "jso
 export const IDENTITY_REGISTRY_ABI = identityAbiJson as Abi;
 export const REPUTATION_REGISTRY_ABI = reputationAbiJson as Abi;
 export const VALIDATION_REGISTRY_ABI = validationAbiJson as Abi;
-
-export const ARC_TESTNET_RPC = "https://rpc.testnet.arc.network";
-export const ARC_TESTNET_CHAIN_ID = 5042002;
-export const ARCSCAN_API_URL = "https://testnet.arcscan.app/api";
-
-export const arcTestnet = defineChain({
-  id: ARC_TESTNET_CHAIN_ID,
-  name: "Arc Testnet",
-  nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 18 },
-  rpcUrls: { default: { http: [ARC_TESTNET_RPC] } },
-  blockExplorers: { default: { name: "Arcscan", url: "https://testnet.arcscan.app" } },
-});
 
 /** Proxy addresses (what you call). */
 export const ERC8004 = {

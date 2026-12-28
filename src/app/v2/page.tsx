@@ -137,7 +137,8 @@ export default function V2Page() {
               Task-aware agent trust, backed by verifiable evidence + ERC-8004 signals.
             </p>
           </div>
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <Link href="/v2/receipts" className="text-cyan-300 hover:underline">Check a receipt</Link>
             <Link href="/" className="text-slate-400 underline-offset-2 hover:text-cyan-300 hover:underline">
               ← V1
             </Link>

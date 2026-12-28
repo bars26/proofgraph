@@ -13,12 +13,20 @@
  *   2. npm run dev -- --port 3100        (separate terminal)
  *   3. X402_BUYER_PRIVATE_KEY set to a *different* funded Arc wallet.
  *
+ *   4. Set PROOFGRAPH_X402_PAY_TO in the buyer shell to the trusted public
+ *      recipient for receipt checks. Without it, no settlement is counted.
+ *
  * Run:  X402_BUYER_PRIVATE_KEY=0x... npm run x402:demo
  */
+import { formatUnits } from "viem";
+import { arcTestnet, ARC_USDC_DECIMALS, SCORE_PRICE, SCORE_UNITS } from "../src/lib/arc";
+import { checkSettlement, countOnce, type Result } from "../src/lib/settlement";
 import { makePayingFetch } from "../src/lib/x402Client";
 
 const BASE = process.env.PROOFGRAPH_BASE_URL ?? "http://localhost:3100";
-const ARCSCAN_TX = "https://testnet.arcscan.app/tx/";
+const ARCSCAN_TX = arcTestnet.blockExplorers.default.url + "/tx/";
+const recipient = process.env.PROOFGRAPH_X402_PAY_TO;
+const seen = new Set<string>();
 
 const buyerKey = process.env.X402_BUYER_PRIVATE_KEY;
 if (!buyerKey) throw new Error("set X402_BUYER_PRIVATE_KEY to a funded Arc wallet");
@@ -48,7 +56,8 @@ function settlementTx(res: Response): string | null {
   if (!raw) return null;
   try {
     const decoded = JSON.parse(Buffer.from(raw, "base64").toString()) as { transaction?: string };
-    return decoded.transaction ?? null;
+    return typeof decoded.transaction === "string" && /^0x[0-9a-fA-F]{64}$/.test(decoded.transaction)
+      ? decoded.transaction : null;
   } catch {
     return null;
   }
@@ -90,16 +99,22 @@ console.log(`  task       : ${TASK.brief}`);
 console.log(`  capability : ${TASK.capability}`);
 console.log(`  candidates : agents ${TASK.candidates.join(", ")}`);
 console.log(`  buyer      : ${payerAddress}`);
-console.log(`  endpoint   : ${BASE}/v2/api/score  ($0.01 / query, x402 on Arc)\n`);
+console.log(`  endpoint   : ${BASE}/v2/api/score  (${SCORE_PRICE} test USDC / query, x402 on Arc)\n`);
 
-const quotes: Quote[] = [];
+const quotes: (Quote & { settlement: Result })[] = [];
 for (const agentId of TASK.candidates) {
   process.stdout.write(`  querying agent ${agentId} ... `);
   const q = await buyScore(payFetch, agentId);
-  quotes.push(q);
+  let settlement: Result = { state: "missing", detail: "No usable transaction hash." };
+  if (q.tx) {
+    settlement = recipient
+      ? countOnce(q.tx, await checkSettlement({ hash: q.tx, payer: payerAddress, recipient }), seen)
+      : { state: "invalid", detail: "Set PROOFGRAPH_X402_PAY_TO to check receipts." };
+  }
+  quotes.push({ ...q, settlement });
   console.log(
     `score ${q.score} (${q.confidence}), ${q.evidence} evidence` +
-      (q.tx ? `  — paid, tx ${q.tx.slice(0, 12)}…` : "  — NOT charged"),
+      `  — transfer: ${settlement.state}`,
   );
 }
 
@@ -113,9 +128,11 @@ for (const q of quotes) {
   const sr = q.successRate === null ? "n/a" : `${Math.round(q.successRate * 100)}%`;
   console.log(`  ${mark}agent ${q.agentId.padEnd(3)}  score ${String(q.score).padStart(3)}  ${q.confidence.padEnd(6)}  success ${sr}`);
   console.log(`          why: ${q.topReason}`);
-  console.log(`          paid: ${q.tx ? ARCSCAN_TX + q.tx : "(free allowance / payment disabled)"}`);
+  console.log(`          ${q.settlement.state}: ${q.settlement.detail}`);
+  if (q.tx) console.log(`          receipt: ${ARCSCAN_TX + q.tx}`);
 }
-const paidCount = quotes.filter((q) => q.tx).length;
-console.log(`\n  hired agent ${winner.agentId} for "${TASK.capability}".`);
-console.log(`  spent ${(paidCount * 0.01).toFixed(2)} USDC across ${paidCount} paid trust queries on Arc.`);
+const matched = formatUnits(BigInt(seen.size) * SCORE_UNITS, ARC_USDC_DECIMALS);
+console.log(`\n  selected agent ${winner.agentId} for "${TASK.capability}".`);
+console.log(`  matched ${matched} test USDC across ${seen.size} unique transfers on Arc Testnet.`);
+console.log("  Matching transfers alone cannot prove which query was served.");
 console.log("─────────────────────────────────────────────────────────────");

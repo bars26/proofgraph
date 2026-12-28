@@ -10,14 +10,13 @@ import { privateKeyToAccount } from "viem/accounts";
 import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
 import { ExactEvmScheme, toClientEvmSigner } from "@x402/evm";
 
-import { arcTestnet } from "./erc8004";
+import { arcTestnet, ARC_USDC } from "./arc";
 
 const ARC_NETWORK = `eip155:${arcTestnet.id}` as const;
 
 // Arc's native USDC (6-decimal ERC-20 view). x402's client spend controls only
 // trust assets its `findDefaultAsset` table knows; Arc USDC isn't in it, so we
 // allow it explicitly and cap each payment at $1 (1_000_000 atomic units).
-const ARC_USDC = "0x3600000000000000000000000000000000000000";
 const MAX_PER_PAYMENT_ATOMIC = "1000000";
 
 /** A `fetch` that pays x402 charges from `privateKey` (a funded Arc wallet). */

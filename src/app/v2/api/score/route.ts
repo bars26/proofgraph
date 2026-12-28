@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 
+import { SCORE_PRICE } from "@/lib/arc";
 import { corsPreflight, errorResponse, jsonResponse } from "@/lib/apiV2";
 import { resolveAgentId } from "@/lib/erc8004";
 import { CAPABILITIES, isCapability, scoreCapabilityApi } from "@/lib/proofgraphV2";
@@ -45,6 +46,6 @@ async function score(request: NextRequest) {
 export const GET = withFreeAllowanceThenX402(
   score,
   "/v2/api/score",
-  "$0.01",
+  `$${SCORE_PRICE}`,
   "ProofGraph task-aware trust score for one (agent, capability)",
 );
