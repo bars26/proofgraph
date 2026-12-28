@@ -4,7 +4,7 @@ import {
 } from "viem";
 import { arcTestnet, ARC_USDC, SCORE_UNITS } from "./arc";
 
-export type Expected = { hash: string; payer: string; recipient: string };
+export type Expected = { hash: string; payer: string; recipient: string; nonce?: string };
 type Receipt = {
   status: "success" | "reverted";
   to: Address | null;
@@ -46,6 +46,8 @@ export function inspectReceipt(e: Expected, chainId: number, r: Receipt): Result
   if (used.length !== 1 || used[0].topics.length !== 3 || used[0].topics[1]?.toLowerCase() !== payer ||
       !word(used[0].topics[2]) || used[0].data !== "0x")
     return mismatch("Expected one USDC authorization from the payer.");
+  if (e.nonce !== undefined && (!word(e.nonce) || e.nonce.toLowerCase() !== used[0].topics[2]?.toLowerCase()))
+    return mismatch("This authorization belongs to another request.");
   if (transfers.length !== 1 || transfers[0].topics.length !== 3)
     return mismatch("Expected exactly one Arc USDC transfer.");
   const { topics, data } = transfers[0];

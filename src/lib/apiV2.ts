@@ -5,7 +5,7 @@ const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, OPTIONS",
   "access-control-allow-headers": "content-type, x-payment, payment-signature",
-  "access-control-expose-headers": "payment-response, x-payment-response",
+  "access-control-expose-headers": "payment-response, x-payment-response, payment-required, proofgraph-receipt",
 } as const;
 
 /** BigInt-safe JSON: stringify bigints as decimal strings. */

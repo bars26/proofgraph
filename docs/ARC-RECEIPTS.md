@@ -7,7 +7,7 @@ An agent comparing three Solidity auditors might request three scores. A client 
 1. Start the app with `npm run dev`. Open [the receipt checker](http://localhost:3000/v2/receipts) from the V2 header.
 2. Select **Exact payment**. The offline example passes the same log checks as a network receipt.
 3. Select **Half payment**. The amount check now fails. Both examples are synthetic and generate no network traffic to Arc.
-4. For a real check, paste an existing public Arc Testnet transaction hash, the buyer address and the expected recipient from the trusted quote. The facilitator paying gas can differ from the buyer. Confirm the recipient independently. The browser reads the chain ID and transaction receipt from the [public RPC](https://rpc.testnet.arc.network). Only a successful match links to Arcscan.
+4. For a real check, paste an existing public Arc Testnet transaction hash, the buyer address and the expected recipient from the trusted quote. The facilitator paying gas can differ from the buyer. Confirm the recipient independently. The browser reads the chain ID and transaction receipt from the [public RPC](https://rpc.testnet.arc.io). Only a successful match links to Arc Explorer.
 
 No private key, signature or new transaction is required for these steps.
 
@@ -31,6 +31,6 @@ The demo counts each matched hash once per invocation, reports missing or unveri
 node --import tsx --test test/score.ts test/settlement.ts
 ```
 
-## Next experiment
+## Signed score files
 
-Bind a fresh request ID, expected authorization nonce, agent ID, capability, formula version, response digest and transaction hash into a signed service receipt. Let the buyer independently compare the returned data with the digest and test replay across requests. A signed receipt would attest to what the service issued. An independent buyer acknowledgement would provide separate evidence of delivery.
+See the [pilot instructions](PILOT.md) for service signatures, request binding and independent verification.

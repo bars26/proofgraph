@@ -65,7 +65,7 @@ export function withFreeAllowanceThenX402<T>(
 
   return async (req: NextRequest) => {
     if (!x402Enabled()) return core(req);
-    if (consumeFreeAllowance(req)) return core(req);
+    if (!req.headers.has("payment-signature") && consumeFreeAllowance(req)) return core(req);
     return getPaid()(req);
   };
 }

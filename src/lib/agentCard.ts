@@ -76,10 +76,16 @@ function parseCard(raw: unknown): AgentCard {
 }
 
 async function fetchOne(url: string): Promise<AgentCardResult> {
+  // Treat agent-provided metadata as untrusted. Cards are optional.
+  const target = new URL(url);
+  if (target.protocol !== "https:" || target.port || target.username || target.password ||
+      !["ipfs.io", "dweb.link", "proofgraph-gamma.vercel.app"].includes(target.hostname)) {
+    throw Error("Unsupported metadata origin");
+  }
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), PER_GATEWAY_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { signal: ctl.signal, redirect: "follow" });
+    const res = await fetch(url, { signal: ctl.signal, redirect: "error" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const raw = JSON.parse(await res.text());
     return { ok: true, source: url, card: parseCard(raw) };

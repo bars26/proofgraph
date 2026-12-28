@@ -1,15 +1,15 @@
 import { defineChain, parseUnits } from "viem";
 
-export const ARC_TESTNET_RPC = "https://rpc.testnet.arc.network";
+export const ARC_TESTNET_RPC = "https://rpc.testnet.arc.io";
 export const ARC_TESTNET_CHAIN_ID = 5042002;
-export const ARCSCAN_API_URL = "https://testnet.arcscan.app/api";
+export const ARCSCAN_API_URL = "https://explorer.testnet.arc.io/api";
 
 export const arcTestnet = defineChain({
   id: ARC_TESTNET_CHAIN_ID,
   name: "Arc Testnet",
   nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 18 },
   rpcUrls: { default: { http: [ARC_TESTNET_RPC] } },
-  blockExplorers: { default: { name: "Arcscan", url: "https://testnet.arcscan.app" } },
+  blockExplorers: { default: { name: "Arc Explorer", url: "https://explorer.testnet.arc.io" } },
 });
 
 // ERC-20 view. Arc native gas uses 18 decimals.

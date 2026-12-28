@@ -7,6 +7,7 @@
 import { type Address, getContract } from "viem";
 
 import { arcTestnet, publicClient } from "./erc8004";
+import { seeds } from "./seedData";
 import { parseAndVerify, type EvidenceDoc } from "./evidenceDoc";
 import evidenceV2AbiJson from "./abis/evidenceRegistryV2.json" with { type: "json" };
 import type { Abi } from "viem";
@@ -135,6 +136,16 @@ export async function verifyEvidence(
   e: EvidenceV2,
   opts: { fetchImpl?: typeof fetch; baseUrl?: string } = {},
 ): Promise<VerifiedEvidence> {
+  // Resolve bundled seed documents even on authenticated preview deployments.
+  // Never assume the filename authenticates the document.
+  if (!opts.fetchImpl && opts.baseUrl) {
+    const match = e.uri.match(/\/evidence\/seed-(\d{2})\.json$/);
+    const seed = match && seeds[Number(match[1])-1];
+    if (seed) {
+      const v = parseAndVerify(JSON.stringify(seed), e.evidenceHash);
+      if (v.verified) return {...e,verified:true,verifyReason:v.reason,doc:v.doc};
+    }
+  }
   const fetchImpl = opts.fetchImpl ?? fetch;
   let raw: string;
   try {

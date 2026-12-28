@@ -6,7 +6,7 @@
  * *implementation* ABIs (IdentityRegistryUpgradeable / ReputationRegistryUpgradeable /
  * ValidationRegistryUpgradeable). See DECISIONS.md §1 for impl addresses.
  */
-import { createPublicClient, http, type Address, type Abi } from "viem";
+import { createPublicClient, fallback, http, type Address, type Abi } from "viem";
 
 import { arcTestnet, ARCSCAN_API_URL } from "./arc";
 export { arcTestnet, ARC_TESTNET_RPC, ARC_TESTNET_CHAIN_ID, ARCSCAN_API_URL } from "./arc";
@@ -26,7 +26,7 @@ export const ERC8004 = {
   validationRegistry: "0x8004Cb1BF31DAf7788923b405b754f57acEB4272" as Address,
 } as const;
 
-export const publicClient = createPublicClient({ chain: arcTestnet, transport: http() });
+export const publicClient = createPublicClient({ chain: arcTestnet, transport: fallback([http(undefined,{timeout:5000,retryCount:0}), http("https://rpc.drpc.testnet.arc.io",{timeout:5000,retryCount:0})],{retryCount:0}) });
 
 /** Resolve an ERC-8004 agent identity from the IdentityRegistry. */
 export async function resolveAgent(agentId: bigint): Promise<{

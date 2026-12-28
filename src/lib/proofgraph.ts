@@ -1,19 +1,6 @@
-import { createPublicClient, http, defineChain } from "viem";
-
-export const arcTestnet = defineChain({
-  id: 5042002,
-  name: "Arc Testnet",
-  nativeCurrency: {
-    name: "USDC",
-    symbol: "USDC",
-    decimals: 18,
-  },
-  rpcUrls: {
-    default: {
-      http: ["https://rpc.testnet.arc.network"],
-    },
-  },
-});
+import { createPublicClient, http } from "viem";
+import { arcTestnet } from "./arc";
+export { arcTestnet } from "./arc";
 
 export const evidenceRegistryAddress =
   "0x865BF22320f07Bf23Dc384e314d29fad8A92B939" as const;

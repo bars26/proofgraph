@@ -51,3 +51,6 @@ cache/
 
 # local backups
 *.backup.*
+
+# Local purchase receipts
+/proofgraph-0x*.json

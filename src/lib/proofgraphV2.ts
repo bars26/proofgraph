@@ -15,7 +15,8 @@ import { fetchAgentCard, type AgentCardResult } from "./agentCard";
 import { getAgentCapabilityEvidence, verifyAll, type VerifiedEvidence } from "./evidenceV2";
 import { scoreEvidence, type ScoreResult, type ScoringEvidence, type Erc8004Signal } from "./score";
 
-export const CAPABILITIES = ["Research", "Coding", "Solidity Audit", "Data Analysis"] as const;
+import { tasks } from "./serviceProof";
+export const CAPABILITIES = tasks;
 export type Capability = (typeof CAPABILITIES)[number];
 
 export type CapabilityScore = ScoreResult & {
@@ -75,7 +76,7 @@ function toScoringEvidence(e: VerifiedEvidence): ScoringEvidence {
     verifier: e.verifier,
     counterparty: e.counterparty,
     // prefer the off-chain performedAt (may predate the tx); fall back to on-chain ts
-    performedAt: e.doc?.performedAt ?? e.at,
+    performedAt: (e.verified ? e.doc?.performedAt : null) ?? e.at,
   };
 }
 
@@ -151,7 +152,7 @@ function shapeEvidence(list: VerifiedEvidence[]) {
     verifier: e.verifier,
     counterparty: e.counterparty,
     at: e.at,
-    performedAt: e.doc?.performedAt ?? null,
+    performedAt: e.verified ? e.doc?.performedAt ?? null : null,
     uri: e.uri,
     evidenceHash: e.evidenceHash,
     verified: e.verified,
@@ -163,7 +164,7 @@ function shapeScore(c: CapabilityScore) {
   const { successes, failures } = c.counts;
   const completed = successes + failures;
   const lastAt = c.evidence
-    .map((e) => e.doc?.performedAt ?? e.at)
+    .map((e) => (e.verified ? e.doc?.performedAt : null) ?? e.at)
     .sort()
     .at(-1);
   return {

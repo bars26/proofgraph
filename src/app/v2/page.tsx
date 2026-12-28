@@ -6,8 +6,8 @@ import { useEffect, useMemo, useState } from "react";
 const CAPABILITIES = ["Research", "Coding", "Solidity Audit", "Data Analysis"] as const;
 type Capability = (typeof CAPABILITIES)[number];
 const PRESETS = ["2", "6", "42", "7"];
-const SPEC_URL = "https://github.com/bars26/proofgraph/blob/v2/SPEC.md";
-const EXPLORER = "https://testnet.arcscan.app";
+const SPEC_URL = "https://github.com/bars26/proofgraph/blob/main/SPEC.md";
+const EXPLORER = "https://explorer.testnet.arc.io";
 
 type Term = {
   key: string;
@@ -97,7 +97,7 @@ export default function V2Page() {
         if (r.status === 402) {
           throw new Error(
             "This endpoint is behind the x402 paywall and the free allowance is used up. " +
-              "Lower PROOFGRAPH_X402_FREE_PER_DAY, or query it with a paying client (npm run x402:demo).",
+              "Try again after the daily allowance resets.",
           );
         }
         const j = await r.json();
@@ -140,7 +140,7 @@ export default function V2Page() {
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <Link href="/v2/receipts" className="text-cyan-300 hover:underline">Check a receipt</Link>
             <Link href="/" className="text-slate-400 underline-offset-2 hover:text-cyan-300 hover:underline">
-              ← V1
+              ← Compare
             </Link>
             <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-slate-300">
               Arc Testnet
@@ -435,7 +435,7 @@ function CapabilityPanel({
                       )}
                     </td>
                     <td className="py-2">
-                      <a href={e.uri} className="text-slate-400 hover:text-cyan-300">
+                      <a href={/^https:\/\//i.test(e.uri) ? e.uri : undefined} className="text-slate-400 hover:text-cyan-300">
                         doc
                       </a>
                     </td>

@@ -34,6 +34,7 @@ export function makePayingFetch(privateKey: string, baseFetch: typeof fetch = fe
     })
     .register(ARC_NETWORK, new ExactEvmScheme(signer));
   return {
+    client,
     payerAddress: account.address,
     fetch: wrapFetchWithPayment(baseFetch, client),
   };

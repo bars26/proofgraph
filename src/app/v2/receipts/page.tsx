@@ -1,5 +1,6 @@
 "use client";
 
+import { ImportProof } from "../../ProofPanel";
 import Link from "next/link";
 import { useState } from "react";
 import { arcTestnet, SCORE_PRICE, SCORE_UNITS } from "@/lib/arc";
@@ -48,7 +49,7 @@ export default function ReceiptPage() {
     <main className="min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-3xl px-5 py-8 sm:py-14">
         <nav className="flex items-center justify-between text-sm">
-          <Link className="text-cyan-300 hover:underline" href="/v2">← ProofGraph V2</Link>
+          <Link className="text-cyan-300 hover:underline" href="/">← ProofGraph</Link>
           <span className="rounded-full border border-slate-700 px-3 py-1 text-slate-300">Arc Testnet</span>
         </nav>
         <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Check a USDC receipt</h1>
@@ -56,6 +57,7 @@ export default function ReceiptPage() {
           Compare a direct x402 transfer with a ProofGraph score quote. Use the addresses from the original quote.
           No wallet connection or signature required.
         </p>
+        <ImportProof />
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-t-xl border border-slate-700 bg-slate-900 px-5 py-4">
           <span className="font-mono text-sm text-slate-300">GET /v2/api/score</span>
           <strong className="text-cyan-300">{SCORE_PRICE} USDC <span className="text-sm font-normal text-slate-400">per query</span></strong>
@@ -96,7 +98,7 @@ export default function ReceiptPage() {
               <p className="mt-1 text-sm text-slate-300">{report.result.detail}</p>
               {report.hash && report.result.block && (
                 <a href={`${arcTestnet.blockExplorers.default.url}/tx/${report.hash}`} target="_blank" rel="noopener noreferrer"
-                  className="mt-3 inline-block text-sm text-cyan-300 underline">View on Arcscan · Block {report.result.block} ↗</a>
+                  className="mt-3 inline-block text-sm text-cyan-300 underline">View on Arc Explorer · Block {report.result.block} ↗</a>
               )}
             </div>
           )}

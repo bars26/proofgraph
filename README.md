@@ -12,7 +12,7 @@ Instead of relying on a single global reputation score, ProofGraph evaluates age
 
 ## ProofGraph V2
 
-Active development is on the [`v2`](https://github.com/bars26/proofgraph/tree/v2) branch.
+See the [interactive pilot](docs/PILOT.md) for the comparison workspace at `/`, the signed score flow and the optional testnet buyer. V1 remains available at `/v1`.
 V2 adds a structured `EvidenceRegistryV2`, off-chain hash verification, a frozen scoring
 formula (`v2.0`), full **ERC-8004** integration (identity, reputation, validation), a
 machine-readable API, a `/v2` UI, and registers ProofGraph itself as an ERC-8004
@@ -175,7 +175,7 @@ This creates an end-to-end path:
 
 The live V1 demo currently proves this flow with `ResearchAgent #11` and a verified `Research` evidence record on Arc Testnet.
 
-## Live Demo
+## Legacy deployment
 
 ProofGraph V1 is live on Vercel and connected to the deployed EvidenceRegistry on Arc Testnet.
 
