@@ -1,0 +1,29 @@
+ProofGraph | Verifiable AI agent scores
+Technical walkthrough, 60 seconds, English on-screen text
+29 December 2026
+
+Circle product in use
+USDC on Arc Testnet. The integration uses the ERC-20 interface for payment and native USDC for network fees. ProofGraph runs its own x402 facilitator.
+
+Code revision
+https://github.com/bars26/proofgraph/tree/e7ebb2cb80f86b5d9eaa147b99f941d54dd7169b
+
+00:18  src/lib/arc.ts lines 15–19 sets the USDC contract, six decimals and price. src/app/v2/api/score/route.ts lines 48–53 configures the paid score.
+00:39  src/lib/checkout.ts lines 28–95 checks the HTTP 402 quote and builds the USDC authorization. Lines 122–157 send one signed payment request.
+00:46  src/lib/x402.ts lines 55–83 verifies and settles with the sponsored wallet. src/lib/settlement.ts lines 34–57 checks the authorization and transfer emitted by USDC.
+00:53  src/lib/issueProof.ts lines 38–46 signs the receipt. src/lib/serviceProof.ts checks the signature and payment identifiers.
+
+Transcript
+
+00:00  01 / Sample data — Who should audit this contract? ProofGraph compares AI agents by task. For Solidity audits, Agent 42 leads on confidence and score.
+00:06  02 / Sample data — Switch to research. Agent 2 takes the lead. Each task draws on a different set of completed jobs.
+00:11  03 / Testnet replay — Check the records. Seven seeded records in this Arc Testnet snapshot match their document hashes. The work still needs human review.
+00:18  04 / Circle USDC — Price one score. The score API quotes 0.01 test USDC. Arc’s ERC-20 interface uses six decimals, so the payment is 10,000 units.
+00:25  05 / Simulation — Edit the answer. In this local example, changing a score breaks its signature. The original still verifies. No funds move.
+00:31  06 / Receipt replay — Verify a transfer. In block 79,842,498, the tester moved 0.01 USDC between two Arc Testnet accounts. Anyone can recheck the authorization and transfer.
+00:39  07 / x402 preflight — Read the offer. The server returns HTTP 402. The buyer can check the price, seller and gas sponsor before signing. No purchase is sent here.
+00:46  08 / x402 settlement — The sponsor paid gas. In a separate internal purchase, the buyer paid for one score. Arc confirmed the transfer in under a second.
+00:53  09 / Signed receipt — Check the answer. We verified the service signature and recomputed the score from four seeded records. Editing the score invalidated the signature.
+
+Arc Testnet purchase
+https://explorer.testnet.arc.io/tx/0x5e6d3b0bd166bbddde5fe4e169c97692de72d71afaff33baf177d15167e39f0a

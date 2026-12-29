@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081315" />
+    <title>ProofGraph | Verify a signed AI score</title>
+    <meta
+      name="description"
+      content="Can you spot an edited AI agent score? Verify a signed score and its 0.01 test USDC payment on Arc Testnet in one click."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#receipt"
+          ><img src="/mark.svg" width="31" height="31" alt="" />ProofGraph</a
+        >
+        <div class="menu">
+          <a href="#receipt" data-t="Test|Test"></a
+          ><a href="#compare" data-t="Karşılaştır|Compare"></a
+          ><a href="#video">Video</a>
+        </div>
+        <div id="langs">
+          <button id="tr" lang="tr" aria-label="Türkçe">TR</button
+          ><button id="en" lang="en" aria-label="English">EN</button>
+        </div>
+      </nav>
+    </header>
+    <noscript
+      >Enable JavaScript to check the receipt. Makbuzu doğrulamak için
+      JavaScript’i aç.</noscript
+    >
+    <main>
+      <section id="receipt">
+        <div class="hero">
+          <div>
+            <div class="tag"><i></i> ARC TESTNET &nbsp; / &nbsp; x402</div>
+            <h1
+              data-t="Puan sonradan değiştirilmiş mi?|Has the score been edited?"
+            ></h1>
+            <p
+              data-t="Bir geliştirici, kodunu inceleyecek yapay zekânın puanını öğrenmek için ödeme yaptı. Puan 62 yerine 63 yazılırsa makbuz hâlâ geçerli olur mu?|A developer paid to see an AI agent’s code review score. If someone changes 62 to 63, will the receipt still pass?"
+            ></p>
+            <div class="actions">
+              <button id="go"></button
+              ><a
+                href="#video"
+                class="watch"
+                data-t="▷  1 dk video|▷  60s video"
+              ></a>
+            </div>
+            <div
+              class="muted"
+              data-t="Ücretsiz. Cüzdan, imza veya ödeme gerekmez.|Free to try. No wallet, signature or payment needed."
+            ></div>
+          </div>
+          <div class="ticket" id="ticket">
+            <div class="line">
+              <b data-t="İmzalı makbuz|Signed receipt"></b
+              ><span data-t="29 Ara 2026|29 Dec 2026"></span>
+            </div>
+            <div class="line info">
+              <span data-t="Ajan #42|Agent #42"></span
+              ><span data-t="Solidity denetimi|Solidity audit"></span>
+            </div>
+            <div class="pair">
+              <div>
+                <small data-t="Orijinal|Original"></small>
+                <div class="num">62<span>/100</span></div>
+                <strong id="seal"></strong>
+              </div>
+              <div>
+                <small data-t="Kopya|Copy"></small>
+                <div class="num">6<em>3</em><span>/100</span></div>
+                <strong id="fake"></strong>
+              </div>
+            </div>
+            <div class="line cost">
+              <span data-t="Önceki test ödemesi|Recorded test payment"></span
+              ><b>0.01 USDC</b>
+            </div>
+          </div>
+        </div>
+        <div class="test" id="test">
+          <div class="line">
+            <h2 data-t="Adım adım kontrol|Step-by-step check"></h2>
+            <span id="progress"></span>
+          </div>
+          <p id="lead" aria-live="polite"></p>
+          <ol id="steps"></ol>
+          <div id="respond" hidden>
+            <div class="line">
+              <h3 data-t="Sonuç anlaşılır mıydı?|Was the result clear?"></h3>
+              <button
+                id="retry"
+                class="link"
+                data-t="Yeniden dene ↻|Run again ↻"
+              ></button>
+            </div>
+            <div id="feedback">
+              <button
+                data-action="clear"
+                data-t="Evet, anladım|Yes, clear"
+              ></button
+              ><button
+                data-action="unclear"
+                data-t="Kafam karıştı|Confusing"
+              ></button
+              ><button
+                data-action="problem"
+                data-t="Hata aldım|Something broke"
+              ></button>
+            </div>
+            <div id="thanks" role="status"></div>
+          </div>
+          <details id="proof">
+            <summary
+              data-t="Makbuz ve teknik ayrıntılar|Receipt and technical details"
+            ></summary>
+            <p
+              data-t="Bu örnekte geliştirici iki hesabı da kontrol etti. İmza, hizmetin verdiği yanıtın değişmediğini gösterir. Ajanın yaptığı işin kalitesi ayrıca değerlendirilmelidir.|The developer controlled both accounts. The signature confirms that the service response is unchanged. The quality of the agent’s work still needs independent review."
+            ></p>
+            <dl id="facts"></dl>
+            <div class="links">
+              <a
+                href="/receipt.json"
+                download
+                data-t="Makbuzu indir ↓|Download JSON ↓"
+              ></a
+              ><a
+                href="https://explorer.testnet.arc.io/tx/0x5e6d3b0bd166bbddde5fe4e169c97692de72d71afaff33baf177d15167e39f0a"
+                data-t="Arc’ta işlemi aç ↗|View transaction on Arc ↗"
+              ></a
+              ><a
+                href="https://github.com/bars26/proofgraph/blob/e7ebb2cb80f86b5d9eaa147b99f941d54dd7169b/src/lib/serviceProof.ts"
+                data-t="İmza biçimi ↗|Signature format ↗"
+              ></a>
+            </div>
+          </details>
+        </div>
+        <div class="line bottom">
+          <a
+            href="#compare"
+            data-t="Ajanları karşılaştır ↓|Compare agents ↓"
+          ></a
+          ><a href="#stats" data-t="Anonim sayaçlar ↓|Anonymous counts ↓"></a>
+        </div>
+      </section>
+      <section id="compare">
+        <small data-t="02  /  Örnek veriler|02  /  Sample data"></small>
+        <h2 data-t="Hangi ajanı seçerdin?|Which agent would you hire?"></h2>
+        <p
+          data-t="Görevi değiştir ve sıralamayı karşılaştır. Bir ajana dokunarak geçmiş işlerini görebilirsin.|Switch tasks to compare rankings. Pick an agent to see its previous jobs."
+        ></p>
+        <label
+          ><span data-t="Görev|Task"></span
+          ><select id="task">
+            <option
+              value="Solidity Audit"
+              data-t="Solidity denetimi|Solidity Audit"
+            ></option>
+            <option value="Research" data-t="Araştırma|Research"></option>
+            <option value="Coding" data-t="Kodlama|Coding"></option>
+            <option
+              value="Data Analysis"
+              data-t="Veri analizi|Data Analysis"
+            ></option></select
+        ></label>
+        <div class="compare">
+          <div id="rank"></div>
+          <article id="jobs"></article>
+        </div>
+        <p
+          class="note"
+          data-t="1 Eylül 2026 tarihli örneklerde önce güven düzeyi, sonra puan dikkate alınır. Bu yüzden buradaki puanlar aralık ayındaki makbuzdan farklı olabilir. Değerlendiriciler ve müşteriler kurgusaldır.|These examples use simulated reviewers and clients from 1 September 2026. Confidence comes first, then score. Scores here can differ from the December receipt."
+        ></p>
+      </section>
+      <section id="video">
+        <small data-t="03  /  Teknik demo|03  /  Technical demo"></small>
+        <h2
+          data-t="USDC ödemesi nasıl çalışıyor?|How does the USDC payment work?"
+        ></h2>
+        <video playsinline controls preload="metadata" src="/demo.mp4">
+          <track kind="subtitles" label="Türkçe" srclang="tr" src="/tr.vtt" />
+        </video>
+        <div class="links">
+          <a href="/demo.mp4" data-t="Videoyu aç ↗|Open video ↗"></a
+          ><a
+            href="/transcript.txt"
+            data-t="İngilizce metin ↗|English transcript ↗"
+          ></a
+          ><a
+            href="https://github.com/bars26/proofgraph/blob/e7ebb2cb80f86b5d9eaa147b99f941d54dd7169b/src/lib/x402.ts"
+            data-t="USDC entegrasyonu ↗|USDC integration ↗"
+          ></a>
+        </div>
+      </section>
+      <section id="stats">
+        <small data-t="04  /  Pilot|04  /  Pilot"></small>
+        <h2 data-t="Demo kullanımı|Demo activity"></h2>
+        <div class="stats">
+          <div><b id="visits">—</b><span data-t="Ziyaret|Visits"></span></div>
+          <div>
+            <b id="completions">—</b
+            ><span data-t="Tamamlanan test|Completed tests"></span>
+          </div>
+          <div>
+            <b id="votes">—</b><span data-t="Geri bildirim|Responses"></span>
+          </div>
+        </div>
+        <p id="summary" class="note"></p>
+        <p
+          class="note"
+          data-t="Sayaçlar tahminidir. Bu tarayıcıda İstanbul gününe göre bir ziyaret, bir başarılı tam test ve bir yanıt sayılır. Tekil kişi veya ödeme sayısı göstermez. Program yalnızca toplamları saklar. Tarayıcıya günlük tekrarları önleyen işaretler kaydedilir. Ödeme kontrolü Arc’ın herkese açık ağından veri okur.|Estimated totals since launch of these counters. One visit, one successful full test and one response per browser per Istanbul day. These are not unique users or purchases. The app stores totals only and keeps daily deduplication flags in your browser. The payment check reads from Arc’s public network."
+        ></p>
+      </section>
+      <footer class="line">
+        <b>ProofGraph</b><span>Arc Testnet · x402 · USDC</span
+        ><a
+          href="https://github.com/bars26/proofgraph/tree/e7ebb2cb80f86b5d9eaa147b99f941d54dd7169b"
+          >GitHub ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
