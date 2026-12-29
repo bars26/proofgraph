@@ -529,3 +529,7 @@
 .pg .steps .waiting {
   opacity: 0.77;
 }
+@media (max-width: 820px) {
+  .pg header .line { flex-wrap: wrap; gap: 12px; padding: 14px 0; }
+  .pg nav { order: 3; width: 100%; flex-wrap: wrap; gap: 10px 16px; }
+}

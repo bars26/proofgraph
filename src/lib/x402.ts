@@ -39,6 +39,7 @@ export function payToAddress(): Address {
 }
 
 let _facilitatorAccount: ReturnType<typeof privateKeyToAccount> | null = null;
+export function facilitatorAddress(): Address { return facilitatorAccount().address; }
 function facilitatorAccount() {
   if (_facilitatorAccount) return _facilitatorAccount;
   const pk = process.env.X402_FACILITATOR_PRIVATE_KEY;

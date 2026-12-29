@@ -22,8 +22,8 @@ import { parseScore } from "./compare";
 import { checkSettlement } from "./settlement";
 
 export const scorePath = "/v2/api/score?agent=42&capability=Solidity%20Audit";
-const domain = { name: "USDC", version: "2", chainId: arcTestnet.id, verifyingContract: ARC_USDC } as const;
-const types = {
+export const domain = { name: "USDC", version: "2", chainId: arcTestnet.id, verifyingContract: ARC_USDC } as const;
+export const types = {
   TransferWithAuthorization: [
     { name: "from", type: "address" },
     { name: "to", type: "address" },
@@ -37,7 +37,7 @@ const abi = parseAbi([
   "function balanceOf(address owner) view returns (uint256)",
   "function transferWithAuthorization(address from,address to,uint256 value,uint256 validAfter,uint256 validBefore,bytes32 nonce,uint8 v,bytes32 r,bytes32 s)",
 ]);
-const chain = createPublicClient({
+export const chain = createPublicClient({
   chain: arcTestnet,
   transport: http(undefined, { retryCount: 1, timeout: 8000 }),
 });

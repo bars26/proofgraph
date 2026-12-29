@@ -271,6 +271,7 @@ export default function Workspace({ seeds }: { seeds: Seed[] }) {
             </Link>
             <Link href="/v2">Agent explorer</Link>
             <Link href="/v2/receipts">Verify receipt</Link>
+            <Link href="/v2/checkout">x402 checkout</Link>
           </nav>
           <a className="chain" href={arcTestnet.blockExplorers.default.url} target="_blank" rel="noreferrer">
             Arc Testnet

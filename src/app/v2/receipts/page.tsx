@@ -1,5 +1,6 @@
 "use client";
 
+import { PilotTransfer } from "../../PilotTransfer";
 import { ImportProof } from "../../ProofPanel";
 import Link from "next/link";
 import { useState } from "react";
@@ -54,9 +55,10 @@ export default function ReceiptPage() {
         </nav>
         <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Check a USDC receipt</h1>
         <p className="mt-3 text-sm leading-6 text-slate-300">
-          Compare a direct x402 transfer with a ProofGraph score quote. Use the addresses from the original quote.
+          Check a recorded test transfer, import a signed score or enter your own payment terms.
           No wallet connection or signature required.
         </p>
+        <PilotTransfer />
         <ImportProof />
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-t-xl border border-slate-700 bg-slate-900 px-5 py-4">
           <span className="font-mono text-sm text-slate-300">GET /v2/api/score</span>

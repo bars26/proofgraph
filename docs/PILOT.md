@@ -36,3 +36,17 @@ The optional /v2/wallet-test page checks an EIP-3009 transfer on Arc Testnet bet
 The review step reads a public agent 42 score and the payer's balance. The sender authorizes a single 0.01 test USDC transfer, then broadcasts transferWithAuthorization through the wallet and pays gas. The first signature is already an authorization. Rejecting the transaction cannot revoke it. No backend facilitator key is needed. The browser stores public receipt details for the tab and can recheck a downloaded file using the transaction hash. Use the explorer to investigate uncertain results instead of retrying.
 
 The nonce commits to a random salt, the score response digest and the test terms. This proves a payer commitment to bytes. Anyone could supply their own bytes. This flow cannot establish who served the score, an x402 purchase, a distinct customer, or trading volume. Use the separate paid pilot for server-issued receipts.
+
+## Reproduce the Arc pilot
+
+Open /v2/receipts and click **Verify on Arc**. On 29 December 2026, a tester moved 0.01 test USDC between two test accounts using transferWithAuthorization. [Arc Explorer](https://explorer.testnet.arc.io/tx/0x7a9b8c4096a2d0a65c4e0916314408cdc2ac0a50a76ef624fcee4fd151ddb284) records block 79842498 and a fee of 0.002804725 test USDC. The public check compares the contract, hash, block, authorization nonce and transfer logs. Reproducing the score commitment requires the original wallet-test JSON including the salt. This test supplies no evidence of external demand.
+
+## Restricted browser checkout
+
+At /v2/checkout choose **Check price**. This reads a real x402 v2 challenge and two public balances. It does not connect a wallet. Compare the seller, sponsor and receipt signer with the reviewed deployment. The initial test identities are pinned in src/app/v2/checkout/page.tsx. To configure another installation, replace those public pins and use matching, isolated test keys.
+
+The preview uses PROOFGRAPH_PILOT_BUYER plus the three server settings in the paid pilot above. This mode keeps regular comparison reads free. Only a deliberate request for agent 42 and Solidity Audit can enter the paid path. The server limits sponsorship to this buyer and recipient. The x402 facilitator still verifies the actual signature. With no configured buyer the original free-tier logic applies. The browser never requests a buyer private key.
+
+Only the designated buyer should connect a test wallet. Check Arc Testnet, 0.01 test USDC, and the displayed recipient. Signing the EIP-3009 authorization is the payment step. The client sends one signed request. The sponsor pays network gas. A response is checked against the buyer, recipient, task, authorization nonce, transaction and trusted signer before the separate Arc log check. Save the JSON and recheck at /v2/receipts. If interrupted, inspect the buyer's token transfers before any new attempt. The tab guard cannot prevent a user from purchasing again in another tab.
+
+Run the automated checks with Node 22 or newer and `node --import tsx --test test/*.ts`. The suite uses simulated settlement data. Check the pilot endpoint separately to establish whether the deployed service is configured.

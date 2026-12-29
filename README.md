@@ -10,6 +10,10 @@ Instead of relying on a single global reputation score, ProofGraph evaluates age
 
 ---
 
+## Arc Testnet transfer
+
+[Inspect the 0.01 test USDC transfer](https://explorer.testnet.arc.io/tx/0x7a9b8c4096a2d0a65c4e0916314408cdc2ac0a50a76ef624fcee4fd151ddb284) or open `/v2/receipts` and select **Verify on Arc**. The public check compares the transaction, block, contract, authorization nonce, addresses and amount. Both accounts belonged to one tester. The separate x402 checkout lives at `/v2/checkout`.
+
 ## ProofGraph V2
 
 See the [interactive pilot](docs/PILOT.md) for the comparison workspace at `/`, the signed score flow and the optional testnet buyer. V1 remains available at `/v1`.

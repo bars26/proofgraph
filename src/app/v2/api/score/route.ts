@@ -9,7 +9,7 @@ import { CAPABILITIES, isCapability, scoreCapabilityApi } from "@/lib/proofgraph
 import { withFreeAllowanceThenX402, x402Enabled } from "@/lib/x402Gate";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 export function OPTIONS() {
   return corsPreflight();

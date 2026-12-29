@@ -7,7 +7,8 @@
  * testnet demo; a real deployment would back it with a shared store.
  */
 import "server-only";
-import type { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { pilotGate } from "./pilotGate";
 import { withX402 } from "@x402/next";
 
 import { FREE_QUERIES_PER_DAY, getResourceServer, x402Route } from "./x402";
@@ -64,6 +65,19 @@ export function withFreeAllowanceThenX402<T>(
   };
 
   return async (req: NextRequest) => {
+    const buyer = process.env.PROOFGRAPH_PILOT_BUYER;
+    if (buyer) {
+      const action = pilotGate(
+        new URL(req.url),
+        req.headers,
+        buyer,
+        process.env.PROOFGRAPH_X402_PAY_TO ?? "",
+      );
+      if (action === "free") return core(req);
+      if (action === "reject" || !x402Enabled() || !process.env.PROOFGRAPH_RECEIPT_PRIVATE_KEY)
+        return new NextResponse<T>(null, { status: 403 });
+      return getPaid()(req);
+    }
     if (!x402Enabled()) return core(req);
     if (!req.headers.has("payment-signature") && consumeFreeAllowance(req)) return core(req);
     return getPaid()(req);
